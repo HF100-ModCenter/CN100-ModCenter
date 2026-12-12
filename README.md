@@ -2,11 +2,24 @@
 
 为 CN100 创作者收录和分发 MOD。**作品首发、更新和重新投稿统一在 MOD 工程软件（ModStudio）中完成。** 无需注册 GitHub 账号，也不用为自己的作品创建仓库。
 
-[官方仓库 · Menpen/CN100-ModCenter](https://github.com/Menpen/CN100-ModCenter)　｜　[已发布版本](https://github.com/Menpen/CN100-ModCenter/releases)　｜　[汉服100登录器](https://github.com/Menpen/DNF100--launcher)
+[官方仓库 · HF100-ModCenter/CN100-ModCenter](https://github.com/HF100-ModCenter/CN100-ModCenter)　｜　[已发布版本](https://github.com/HF100-ModCenter/CN100-ModCenter/releases)　｜　[汉服100登录器](https://github.com/Menpen/DNF100--launcher)
 
-> **当前进度**　正式投稿和在线目录尚未开放。开放前可以继续用工程软件导出作品，在登录器「我的 MOD」中本地测试。
+> **在线目录已开放联调**　新版登录器可在「MOD 中心 → 在线 MOD」查看和安装测试包。ModStudio 公开投稿暂未开放，创作者可以先导出作品，在「我的 MOD」中本地测试。
 
-## 如何发布作品
+## 体验在线安装
+
+[Releases](https://github.com/HF100-ModCenter/CN100-ModCenter/releases) 中标有 `Pre-release` 的「联调」系列为空包，不包含游戏资源。安装时会写入本地 MOD 列表，测试后可移除。
+
+| 测试场景 | 操作 |
+| --- | --- |
+| 依赖安装 | 选择 `hf100.test.addon`，检查安装清单是否包含尚未安装的基础包 |
+| 版本切换 | 在 `hf100.test.base` 详情中回退到 1.0.0，再更新到 1.1.0 |
+| 冲突提示 | 启用基础包后，尝试同时启用 `hf100.test.alternate` |
+| 配套文件 | 安装 `hf100.test.pair`，检查主包与客户端包是否一同下载 |
+
+登录器会核对目录签名、版本凭证和文件摘要。测试包仅用于验证分发流程。
+
+## 投稿开放后如何发布作品
 
 1. **在工程里填写作品信息。** 保留自己的作者署名，填写名称、版本、说明以及必要的依赖和冲突。建议在说明中写清改动内容、使用条件和生效位置。
 2. **导出并测试。** 如果工程同时生成主包和配套客户端包，请保留两份同名文件。将它们放在同一目录，导入时选择主包。
@@ -30,4 +43,4 @@
 
 ## 反馈问题
 
-遇到目录显示或下载问题，可在 [Issues](https://github.com/Menpen/CN100-ModCenter/issues) 提供 MOD 名称、版本、登录器版本和复现步骤。请勿在公开 Issue 或 PR 中投稿，也不要上传待审文件、私密回执、密钥或包含个人信息的截图。
+遇到目录显示或下载问题，可在 [Issues](https://github.com/HF100-ModCenter/CN100-ModCenter/issues) 提供 MOD 名称、版本、登录器版本和复现步骤。请勿在公开 Issue 或 PR 中投稿，也不要上传待审文件、私密回执、密钥或包含个人信息的截图。
