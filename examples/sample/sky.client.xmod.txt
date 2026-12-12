@@ -1,0 +1,1 @@
+Synthetic companion file for transport testing only. Not an installable game package.

@@ -8,6 +8,23 @@
 
 阅读 [v1 接入协议](contracts/v1.md) 可了解分片上传、进度查询、可选 GitHub 授权和版本签名。请勿通过公开 Issue 或 PR 上传待审作品、回执、私钥或令牌。
 
+### 先在本机试用
+
+1. 在 [Windows 投稿 Demo](examples/) 构建或解压示例，运行 `ModSubmit.exe`，点击「载入示例」。
+2. 保持服务地址为空。查看作者署名，按需添加 PNG 或 JPEG，预览后模拟提交。可在本机演练查询回执、退回与重新投稿。
+3. 对接制作工具时在打包完成后生成导出清单，传给示例的 `submit --metadata` 命令或自行实现 HTTP 协议。示例占位文件只供演练传输，真实审核需要可被解析器读取的成品。
+
+### 代码与维护入口
+
+| 目录 | 用途 |
+| --- | --- |
+| [examples](examples/) | 桌面投稿、命令行接入和离线模拟 |
+| [contracts](contracts/) | 接口、签名约定和验签正反样例 |
+| [worker](worker/README.md) | 收件、可选登录、分片上传、临时存储与过期清理 |
+| [审核工具](review/) | 私下审阅、生成脱敏 PR、查询合并决定 |
+| [发布工具](publish/) | 版本凭证、Release、目录签名及撤销 |
+| [Inspector](tools/inspector/) | 复用维护者本机的 XMOD 解析器，不运行投稿代码 |
+
 ## 审批和本地使用
 
 - 投稿密钥用于维护同一作品。请备份密钥，勿向他人发送私钥。
@@ -16,3 +33,17 @@
 - 未投稿或未获批的作品仍可按原有规则本地加载。文件完整性、依赖、冲突与服务器自身要求仍然适用。
 
 正式发布的文件集中在本仓库的 Releases，待审文件不公开。
+
+## 发行配置
+
+维护者先在隔离环境演练，再配置私有暂存桶、Worker、审核凭据及平台签发环境。可选 GitHub 账号关联使用独立 OAuth App 的[设备授权流程](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow)，不请求仓库写入权限。未配置此功能不影响免登录投稿。
+
+使用受控签发环境中已有的加密 P-256 私钥，设置与审核工具相同的 `CN100_PUBLISH_KEY`、`CN100_PUBLISH_KEY_ID` 和 `CN100_PUBLISH_PASSPHRASE`。仅在维护端运行以下命令导出**公钥**，输出必须是不存在的绝对路径。
+
+```powershell
+node tools/public-key.mjs "$env:PUBLIC_KEY_JSON"
+```
+
+交给登录器构建端的文件只包含 `keyId` 和 `spki`。构建时通过 `-p:CN100ModCenterKeyFile=公钥文件绝对路径` 嵌入。不要给构建端、Worker、作者或玩家传递签发凭据。未嵌入平台公钥的登录器仍可管理本地 MOD。
+
+正式操作采用维护者工具核对 GitHub 审核决定后同步发布。仓库中的工作流模板默认不启用，合并普通代码 PR 不会触发平台签发。
