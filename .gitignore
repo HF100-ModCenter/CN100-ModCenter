@@ -23,3 +23,9 @@
 .local/
 private/
 .DS_Store
+/examples/
+/worker/
+/review/
+/publish/
+/contracts/
+/tools/
