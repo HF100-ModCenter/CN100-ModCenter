@@ -1,13 +1,13 @@
 {
-  "comment": "Public test vector only. Never trust this key for releases.",
+  "comment": "Envelope verification only. Fake package bytes. Not a live challenge or trusted signing key.",
   "valid": {
-    "payloadBase64": "eyJ0ZXN0T25seSI6dHJ1ZSwiYXV0aG9yIjoi5LqR5p2J5bel5Z2KIiwiY2hhbGxlbmdlIjoic2FtcGxlIn0=",
-    "signatureBase64": "0WvCW3GhDTDuUhERUSLBXWJr5iFwveSCJ4/8GzvHjTF73pSwgfOYD0sDgoZXIrhVqiu3fko3Z2eoU6cU5QrOyQ==",
-    "publicKeyBase64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEV88f5NZkXlq2Mg+AVq1GnWOlYdlwQL46gz6bY9zNkdWxgxvjU4+1vEsQ8cybNXnhsiCsjmKHczLecgEbDof7Ow=="
+    "publicKeyBase64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdlaA1pgGa6WU38tfbCIiTLekxqObVRftUn4CX9FGiroSp1xbupan7GVNErKykHe64YK3SU2z4UD4qJ3bwO/b9Q==",
+    "payloadBase64": "eyJzY2hlbWEiOjEsInJlcXVlc3RJZCI6ImIwNjY2NTE1LWE5YmYtNDIyYi1iNmUzLWE2ZWM0NTk1ZWNhMyIsImNoYWxsZW5nZSI6IjluZDBFbTQ1U3NCMy1HTEFxTUFyQ19NM3Uzbl9IT1BPY0Z4WS1lR19yNTgiLCJtb2RJZCI6ImRlbW8uc2t5IiwidmVyc2lvbiI6IjEuMC4wIiwibmFtZSI6IuWkqeepuiIsImF1dGhvciI6IuS6keadieW3peWdiiIsImRlc2NyaXB0aW9uIjoi5L2c5ZOB6K+05piOIiwiY2F0ZWdvcnkiOiLlhbbku5YiLCJub3RlcyI6IummluWPkSIsImRlcGVuZGVuY2llcyI6W10sImNvbmZsaWN0cyI6W10sImZpbGVzIjpbeyJyb2xlIjoibWFpbiIsIm5hbWUiOiJza3kueG1vZCIsInNpemUiOjQsInNoYTI1NiI6IjlmODZkMDgxODg0YzdkNjU5YTJmZWFhMGM1NWFkMDE1YTNiZjRmMWIyYjBiODIyY2QxNWQ2YzE1YjBmMDBhMDgifV19",
+    "signatureBase64": "0x3s5KrRizbWJfc/tLAdlm/WaIhXTWQUipr12fPCPNj6t1vSQfDrPyd6Ib+w5O0qTtVL1E9D380uZsODdI4ihg=="
   },
   "invalid": {
-    "payloadBase64": "eyJ0ZXN0T25seSI6dHJ1ZSwiYXV0aG9yIjoi5LuW5Lq6IiwiY2hhbGxlbmdlIjoic2FtcGxlIn0=",
-    "signatureBase64": "0WvCW3GhDTDuUhERUSLBXWJr5iFwveSCJ4/8GzvHjTF73pSwgfOYD0sDgoZXIrhVqiu3fko3Z2eoU6cU5QrOyQ==",
-    "publicKeyBase64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEV88f5NZkXlq2Mg+AVq1GnWOlYdlwQL46gz6bY9zNkdWxgxvjU4+1vEsQ8cybNXnhsiCsjmKHczLecgEbDof7Ow=="
+    "publicKeyBase64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdlaA1pgGa6WU38tfbCIiTLekxqObVRftUn4CX9FGiroSp1xbupan7GVNErKykHe64YK3SU2z4UD4qJ3bwO/b9Q==",
+    "payloadBase64": "eyJzY2hlbWEiOjEsInJlcXVlc3RJZCI6ImIwNjY2NTE1LWE5YmYtNDIyYi1iNmUzLWE2ZWM0NTk1ZWNhMyIsImNoYWxsZW5nZSI6IjluZDBFbTQ1U3NCMy1HTEFxTUFyQ19NM3Uzbl9IT1BPY0Z4WS1lR19yNTgiLCJtb2RJZCI6ImRlbW8uc2t5IiwidmVyc2lvbiI6IjEuMC4wIiwibmFtZSI6IuWkqeepuiIsImF1dGhvciI6IuS7luS6uiIsImRlc2NyaXB0aW9uIjoi5L2c5ZOB6K+05piOIiwiY2F0ZWdvcnkiOiLlhbbku5YiLCJub3RlcyI6IummluWPkSIsImRlcGVuZGVuY2llcyI6W10sImNvbmZsaWN0cyI6W10sImZpbGVzIjpbeyJyb2xlIjoibWFpbiIsIm5hbWUiOiJza3kueG1vZCIsInNpemUiOjQsInNoYTI1NiI6IjlmODZkMDgxODg0YzdkNjU5YTJmZWFhMGM1NWFkMDE1YTNiZjRmMWIyYjBiODIyY2QxNWQ2YzE1YjBmMDBhMDgifV19",
+    "signatureBase64": "0x3s5KrRizbWJfc/tLAdlm/WaIhXTWQUipr12fPCPNj6t1vSQfDrPyd6Ib+w5O0qTtVL1E9D380uZsODdI4ihg=="
   }
 }

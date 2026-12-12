@@ -1,0 +1,28 @@
+name = "modcenter-intake"
+main = "index.mjs"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+PAUSED = "true"
+CAPACITY_BYTES = "10737418240"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "modcenter-private-intake"
+
+[[durable_objects.bindings]]
+name = "COORDINATOR"
+class_name = "Coordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Coordinator"]
+
+[triggers]
+crons = ["*/10 * * * *"]
