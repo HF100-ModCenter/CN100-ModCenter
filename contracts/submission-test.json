@@ -1,0 +1,13 @@
+{
+  "comment": "Public test vector only. Never trust this key for releases.",
+  "valid": {
+    "payloadBase64": "eyJ0ZXN0T25seSI6dHJ1ZSwiYXV0aG9yIjoi5LqR5p2J5bel5Z2KIiwiY2hhbGxlbmdlIjoic2FtcGxlIn0=",
+    "signatureBase64": "0WvCW3GhDTDuUhERUSLBXWJr5iFwveSCJ4/8GzvHjTF73pSwgfOYD0sDgoZXIrhVqiu3fko3Z2eoU6cU5QrOyQ==",
+    "publicKeyBase64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEV88f5NZkXlq2Mg+AVq1GnWOlYdlwQL46gz6bY9zNkdWxgxvjU4+1vEsQ8cybNXnhsiCsjmKHczLecgEbDof7Ow=="
+  },
+  "invalid": {
+    "payloadBase64": "eyJ0ZXN0T25seSI6dHJ1ZSwiYXV0aG9yIjoi5LuW5Lq6IiwiY2hhbGxlbmdlIjoic2FtcGxlIn0=",
+    "signatureBase64": "0WvCW3GhDTDuUhERUSLBXWJr5iFwveSCJ4/8GzvHjTF73pSwgfOYD0sDgoZXIrhVqiu3fko3Z2eoU6cU5QrOyQ==",
+    "publicKeyBase64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEV88f5NZkXlq2Mg+AVq1GnWOlYdlwQL46gz6bY9zNkdWxgxvjU4+1vEsQ8cybNXnhsiCsjmKHczLecgEbDof7Ow=="
+  }
+}
