@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "e368a5ba-a7bc-4650-ae1c-5e2da5276086",
+  "modId": "cn100-strong-road-s3",
+  "version": "1.0.0",
+  "hasExtensions": false,
+  "files": [
+    {
+      "role": "main",
+      "name": "main.xmod",
+      "size": 142570,
+      "sha256": "3670429b4ec283128b6c48c2e2943b610902d3628be480dec9f0f918462e97f4"
+    },
+    {
+      "role": "preview0",
+      "name": "preview0.jpg",
+      "size": 241648,
+      "sha256": "17f3b6eb86c92f672e5a9a5219609c76fe3eecdf206c8395886e07762d684051"
+    },
+    {
+      "role": "thumbnail",
+      "name": "thumbnail.jpg",
+      "size": 31927,
+      "sha256": "032370d99af8d4e536197aa5ba561012bdef661c2616935e89de9d6865fd0b12"
+    }
+  ],
+  "reviewHash": "4a4c7592094b7a4f0d6fa11d9bb73c0c0bb94b99be096bb00c2f17561f883edf"
+}
