@@ -31,7 +31,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $ProgressPreference = 'SilentlyContinue'
           $endpoint = 'https://hf100-review.fngv2v6f87.workers.dev/machine'
-          $expected = '09ce8e598cffbfae5056988ca815393b5ae4907725c55c84141de5a4b030ac11'
+          $expected = '0c838d1df77ac20a03dead78ea6234e2aef47499ab689d529f6a46488e4e8a3b'
           $identity = Invoke-RestMethod -Uri ($env:ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=hf100-review-v1') -Headers @{Authorization="Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN"} -MaximumRedirection 0
           $session = Invoke-RestMethod -Method Post -Uri "$endpoint/start" -Headers @{Authorization="Bearer $($identity.value)"} -MaximumRedirection 0
           if ($session.secret -cnotmatch '^[A-Za-z0-9_-]{43}$') { throw 'Invalid session' }
