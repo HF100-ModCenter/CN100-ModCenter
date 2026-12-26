@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "4ffae5c2-bfd8-44d3-aace-ff6605f4f956",
+  "modId": "mod-434c696ba13641638b126f49eaa07ce3",
+  "version": "1.0.0",
+  "hasExtensions": false,
+  "files": [
+    {
+      "role": "main",
+      "name": "main.xmod",
+      "size": 4358,
+      "sha256": "f2f3ee9ccd4c524ead0b7cb3f252980e9538bf361c7e7a66d0eb1ae071a1ca12"
+    }
+  ],
+  "reviewHash": "4018730369ae5eb33b5096fa7caa51ec928503a769c0d13756acac9d321c26c2"
+}
