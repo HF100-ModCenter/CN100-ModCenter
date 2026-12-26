@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "4b5aab19-fc18-46ea-a598-f69ffdf8c863",
+  "modId": "mod-cbf5c6416ded497699978b8bf99ecfcd",
+  "version": "2.4",
+  "hasExtensions": false,
+  "files": [
+    {
+      "role": "main",
+      "name": "main.xmod",
+      "size": 9218432,
+      "sha256": "553da22f1b211e884f52d7147d757e7bb94dd2763eea2271f36b49183431a9bd"
+    },
+    {
+      "role": "preview0",
+      "name": "preview0.jpg",
+      "size": 31702,
+      "sha256": "115c690d9afcd924abc2dcfe4145a71e10c55ec87b5d095aaa4ad177747cb50d"
+    },
+    {
+      "role": "preview1",
+      "name": "preview1.jpg",
+      "size": 19279,
+      "sha256": "06f1cf3f7c53b951c1891a5e788eee7e2dd5533bf5c8e6eafd295d3f566682d4"
+    },
+    {
+      "role": "preview2",
+      "name": "preview2.jpg",
+      "size": 19966,
+      "sha256": "7163be7b6c5d42112e869f7c6422e62ad9a5c0f2173d8add970c3756688f2d76"
+    },
+    {
+      "role": "preview3",
+      "name": "preview3.jpg",
+      "size": 21598,
+      "sha256": "d30894de2da4cdea12612f7b4196e3a156a63d6f4cb708f57031bf76526b60a4"
+    },
+    {
+      "role": "thumbnail",
+      "name": "thumbnail.jpg",
+      "size": 23786,
+      "sha256": "6cb9042160fc02f1ac51822a0b2f329698aaec2597b1090e8810e3f7e2115128"
+    }
+  ],
+  "reviewHash": "81f069ad1e741a8bfc003101374f4debf738e24d0bf14dbfa8a7433a8b31550e"
+}
